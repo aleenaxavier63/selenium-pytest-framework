@@ -3,6 +3,7 @@ import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.select import Select
 
+from constants import constant
 from pages.admin_page import Admin_page
 from pages.home_page import Home_page
 from pages.login_page import Login_Page
@@ -13,9 +14,10 @@ class TestAdmin:
     def test_verify_admin_users(self,browser_instance):
         self.driver=browser_instance
         self.driver.maximize_window()
-        time.sleep(2)
+        self.driver.implicitly_wait(5)
         # loginto grocery app using valid user name and password
-        excel_utility=ExcelUtility(r"E:\Selenium\Selenium notes\TestData.xlsx")
+        # excel_utility=ExcelUtility(r"E:\Selenium\Selenium notes\TestData.xlsx")
+        excel_utility = ExcelUtility(constant.file_path)
         username=excel_utility.get_string_data(2, 1, "LoginPage")
         password=excel_utility.get_string_data(2, 2, "LoginPage")
         # locate username and password field and send username and password
@@ -47,19 +49,17 @@ class TestAdmin:
         # save_button.click()
         # time.sleep(2)
         login_page = Login_Page(self.driver)
-        login_page.enter_username(username)
-        login_page.enter_password(password)
-        login_page.click_login()
-        time.sleep(2)
         admin_page = Admin_page(self.driver)
-        admin_page.click_admin_tile()
-        time.sleep(2)
-        admin_page.click_new_option()
-        time.sleep(2)
-        admin_page.enter_admin_users_information()
-        time.sleep(2)
+        # home_page = Home_page(self.driver)
+
+        login_page.enter_username(username).enter_password(password).click_login().click_admin_tile().click_new_option().enter_admin_users_information()
+        # login_page.enter_password(password)
+        # login_page.click_login()
 
 
+        # home_page.click_admin_tile()
+        # admin_page.click_new_option()
+        # admin_page.enter_admin_users_information()
 
         #assertion
         #actual_result=self.driver.find_element(By.XPATH,"//div[@class='alert alert-danger alert-dismissible']").text
@@ -72,9 +72,10 @@ class TestAdmin:
     def test_verify_search_admin_users(self,browser_instance):
         self.driver=browser_instance
         self.driver.maximize_window()
-        time.sleep(2)
+        self.driver.implicitly_wait(5)
         # loginto grocery app using valid user name and password
-        excel_utility = ExcelUtility(r"E:\Selenium\Selenium notes\TestData.xlsx")
+        # excel_utility = ExcelUtility(r"E:\Selenium\Selenium notes\TestData.xlsx")
+        excel_utility = ExcelUtility(constant.file_path)
         username = excel_utility.get_string_data(2, 1, "LoginPage")
         password = excel_utility.get_string_data(2, 2, "LoginPage")
         # locate username and password field and send username and password
@@ -99,15 +100,16 @@ class TestAdmin:
         # search_button.click()
         # time.sleep(10)
         login_page = Login_Page(self.driver)
-        login_page.enter_username(username)
-        login_page.enter_password(password)
-        login_page.click_login()
-        time.sleep(2)
         admin_page = Admin_page(self.driver)
-        admin_page.click_admin_tile()
-        admin_page.click_search_option()
-        admin_page.search_user_information()
-        time.sleep(2)
+        # home_page = Home_page(self.driver)
+
+        login_page.enter_username(username).enter_password(password).click_login().click_admin_tile().click_search_option().search_user_information()
+        # login_page.enter_password(password)
+        # login_page.click_login()
+
+        # home_page.click_admin_tile()
+        # admin_page.click_search_option()
+        # admin_page.search_user_information()
 
 
         #assertion
@@ -117,7 +119,9 @@ class TestAdmin:
         # status_result=self.driver.find_element(By.XPATH,"//table[@class='table table-bordered table-hover table-sm']/tbody/tr[1]/td[3]").text
 
         actual_result=admin_page.search_result_of_admin_user_information()
+        print(actual_result)
         expected_result=["aleena","staff","Active"]
+        #expected_result=["aleena","staff"]
         assert actual_result==expected_result
 
 
